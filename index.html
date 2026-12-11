@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>100 commandes Linux</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#5b2be0">
+<style>
+:root{--bg:#eef2f4;--card:#fff;--txt:#14232b;--mut:#566a74;--acc:#0b6e69;--on:#fff;--term:#102a33;--tt:#d8f3ee;--ko:#b3361f;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0d181e;--card:#16262e;--txt:#e4eef0;--mut:#9bb0b8;--acc:#52c7bb;--on:#06201e;--term:#061116;--tt:#d8f3ee;--ko:#ff8a70;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:720px;padding:16px;background:var(--bg);color:var(--txt);font:17px/1.5 "Times New Roman",Tinos,serif}
+h1{margin:0 0 4px;font-size:1.9rem}
+progress{width:100%;accent-color:var(--acc)}
+button,input,select{font:inherit;color:var(--txt);background:var(--card);border:1px solid var(--mut);border-radius:6px;padding:8px 12px}
+button{cursor:pointer}
+button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.bar{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.bar input,.bar select{flex:1;min-width:140px}
+details{background:var(--card);border-radius:8px;margin:6px 0;padding:10px 12px}
+summary{cursor:pointer}
+code,pre{font-family:Consolas,monospace}
+summary code{font-weight:bold;color:var(--acc);margin-right:8px}
+pre{background:var(--term);color:var(--tt);padding:10px;border-radius:6px;overflow-x:auto}
+.box{background:var(--card);border-radius:8px;padding:16px}
+.box .bar button,.box input{width:100%;text-align:left}
+.ko{color:var(--ko)}
+h1{background:linear-gradient(110deg,#5b2be0,#c2187a,#c2530a);color:#fff;padding:14px 16px;border-radius:12px}
+details{border-left:8px solid hsl(var(--h) 75% 48%);background:color-mix(in srgb,hsl(var(--h) 80% 50%) 10%,var(--card))}
+summary code{display:inline-block;background:hsl(var(--h) 75% 30%);color:#fff;padding:1px 8px;border-radius:5px}
+.box{border-top:8px solid hsl(var(--h) 75% 48%)}
+[data-a]{border-left:8px solid var(--acc)}
+</style>
+</head>
+<body>
+<h1>100 commandes Linux</h1>
+<div id="score"></div>
+<progress id="pg" max="100" value="0"></progress>
+<div class="bar" id="tabs"><button data-m="list" class="on">Fiches</button><button data-m="qcm">Quiz</button><button data-m="write">Écrire la commande</button></div>
+<div class="bar"><select id="cat"></select><input id="q" placeholder="Chercher : copier, réseau, grep…"></div>
+<main id="view"></main>
+<script>
+const RAW=String.raw`#Navigation et fichiers
+pwd;;Afficher le dossier courant;;pwd
+ls;;Lister le contenu d'un dossier;;ls -lah
+cd;;Changer de dossier;;cd ~/Documents
+mkdir;;Créer un dossier;;mkdir -p projet/src
+rmdir;;Supprimer un dossier vide;;rmdir ancien
+touch;;Créer un fichier vide ou actualiser sa date;;touch notes.txt
+cp;;Copier des fichiers ou dossiers;;cp -r src sauvegarde
+mv;;Déplacer ou renommer;;mv a.txt b.txt
+rm;;Supprimer définitivement (sans corbeille);;rm -i fichier.txt
+ln;;Créer un lien;;ln -s /var/log journaux
+#Lecture de fichiers
+cat;;Afficher ou concaténer des fichiers;;cat a.txt b.txt
+tac;;Afficher les lignes en ordre inverse;;tac journal.log
+less;;Lire page par page (q pour quitter);;less rapport.txt
+head;;Afficher le début d'un fichier;;head -n 5 data.csv
+tail;;Afficher la fin ou suivre un fichier;;tail -f app.log
+nl;;Numéroter les lignes;;nl script.sh
+wc;;Compter lignes, mots et octets;;wc -l data.csv
+file;;Identifier le type d'un fichier;;file image.bin
+stat;;Afficher les métadonnées d'un fichier;;stat notes.txt
+tree;;Afficher l'arborescence (paquet à installer parfois);;tree -L 2
+#Recherche et texte
+grep;;Chercher un motif dans du texte;;grep -rn "TODO" .
+find;;Chercher des fichiers selon des critères;;find . -name "*.py"
+locate;;Chercher un fichier via un index;;locate hosts
+which;;Trouver l'exécutable d'une commande;;which python3
+sed;;Transformer un flux de texte;;sed 's/ancien/nouveau/g' f.txt
+awk;;Traiter du texte par colonnes;;awk '{print $1}' f.txt
+cut;;Extraire des champs;;cut -d: -f1 /etc/passwd
+sort;;Trier des lignes;;sort -n notes.txt
+uniq;;Supprimer les doublons consécutifs;;sort f.txt | uniq -c
+tr;;Remplacer ou supprimer des caractères;;echo abc | tr a-z A-Z
+#Droits et utilisateurs
+chmod;;Modifier les permissions;;chmod u+x script.sh
+chown;;Changer le propriétaire;;sudo chown ali:ali f.txt
+chgrp;;Changer le groupe;;sudo chgrp dev f.txt
+sudo;;Exécuter avec les droits administrateur;;sudo apt update
+su;;Changer d'utilisateur;;su - ali
+whoami;;Afficher son nom d'utilisateur;;whoami
+id;;Afficher UID, GID et groupes;;id ali
+passwd;;Changer un mot de passe;;passwd
+useradd;;Créer un utilisateur;;sudo useradd -m ali
+usermod;;Modifier un utilisateur;;sudo usermod -aG sudo ali
+#Processus et services
+ps;;Lister les processus;;ps aux
+top;;Surveiller les processus en direct;;top
+htop;;Moniteur interactif amélioré (à installer parfois);;htop
+kill;;Envoyer un signal à un processus (par PID);;kill 1234
+pkill;;Arrêter des processus par nom;;pkill firefox
+jobs;;Lister les tâches du shell;;jobs -l
+bg;;Relancer une tâche en arrière-plan;;bg %1
+fg;;Ramener une tâche au premier plan;;fg %1
+nohup;;Garder une commande active après déconnexion;;nohup ./serveur.sh &
+systemctl;;Gérer les services systemd;;systemctl status ssh
+#Système et matériel
+uname;;Afficher les informations du noyau;;uname -a
+hostname;;Afficher le nom de la machine;;hostname
+uptime;;Durée de fonctionnement et charge;;uptime
+date;;Afficher la date et l'heure;;date +%d/%m/%Y
+free;;Afficher la mémoire utilisée;;free -h
+lscpu;;Décrire le processeur;;lscpu
+lsusb;;Lister les périphériques USB;;lsusb
+lspci;;Lister les périphériques PCI;;lspci
+dmesg;;Lire les messages du noyau;;sudo dmesg | tail
+journalctl;;Consulter les journaux systemd;;journalctl -u ssh -n 20
+#Disques et archives
+df;;Espace libre des systèmes de fichiers;;df -h
+du;;Taille d'un dossier;;du -sh Documents
+lsblk;;Lister les disques et partitions;;lsblk -f
+mount;;Monter un système de fichiers;;sudo mount /dev/sdb1 /mnt
+umount;;Démonter un système de fichiers;;sudo umount /mnt
+tar;;Créer ou extraire une archive tar;;tar -czvf s.tar.gz dossier/
+gzip;;Compresser un fichier;;gzip journal.log
+gunzip;;Décompresser un fichier .gz;;gunzip journal.log.gz
+zip;;Créer une archive zip;;zip -r tp.zip tp/
+unzip;;Extraire une archive zip;;unzip tp.zip
+#Réseau
+ping;;Tester la connexion à un hôte;;ping -c 4 example.com
+ip;;Gérer interfaces et adresses;;ip a
+ss;;Afficher les ports et connexions;;ss -tuln
+curl;;Envoyer une requête vers une URL;;curl -I https://example.com
+wget;;Télécharger un fichier;;wget https://example.com/f.zip
+ssh;;Se connecter à distance de façon sécurisée;;ssh ali@192.168.1.10
+scp;;Copier des fichiers via SSH;;scp f.txt ali@serveur:/tmp
+rsync;;Synchroniser des dossiers;;rsync -av src/ copie/
+dig;;Interroger le DNS;;dig example.com
+traceroute;;Afficher le chemin vers un hôte;;traceroute example.com
+#Paquets et aide
+apt;;Gérer les paquets (Debian, Ubuntu);;sudo apt install git
+dpkg;;Gérer les fichiers .deb;;sudo dpkg -i paquet.deb
+dnf;;Gérer les paquets (Fedora);;sudo dnf install git
+pacman;;Gérer les paquets (Arch);;sudo pacman -S git
+snap;;Gérer les paquets Snap;;snap list
+man;;Lire le manuel d'une commande;;man ls
+whatis;;Résumer une commande en une ligne;;whatis cp
+apropos;;Chercher dans les manuels par mot-clé;;apropos copy
+history;;Afficher l'historique des commandes;;history | tail
+alias;;Créer un raccourci de commande;;alias ll='ls -la'
+#Shell et outils
+echo;;Afficher du texte ou une variable;;echo "$HOME"
+printf;;Afficher du texte formaté;;printf "%.2f\n" 3.14159
+export;;Définir une variable d'environnement;;export EDITOR=nano
+env;;Afficher l'environnement;;env
+xargs;;Transformer une entrée en arguments;;find . -name "*.tmp" | xargs rm
+tee;;Afficher et écrire dans un fichier;;ls | tee liste.txt
+diff;;Comparer deux fichiers;;diff -u a.txt b.txt
+nano;;Éditer un fichier simplement;;nano notes.txt
+vim;;Éditeur avancé (:wq pour sauver et quitter);;vim main.c
+crontab;;Planifier des tâches récurrentes;;crontab -e`;
+const C=[];let g="";
+RAW.split("\n").forEach(l=>{if(l[0]=="#")g=l.slice(1);else{const [c,d,e]=l.split(";;");C.push({c,d,e,g})}});
+const hue=x=>[...new Set(C.map(y=>y.g))].indexOf(x.g)*36;
+const $=i=>document.getElementById(i);
+const esc=s=>s.replace(/[&<>"]/g,x=>"&#"+x.charCodeAt(0)+";");
+let known=new Set(),mode="list",ok=0,total=0;
+try{known=new Set(JSON.parse(localStorage.getItem("linux100")||"[]"))}catch(e){}
+const save=()=>{try{localStorage.setItem("linux100",JSON.stringify([...known]))}catch(e){}};
+$("cat").innerHTML=["Toutes les catégories",...new Set(C.map(x=>x.g))].map((g,i)=>`<option value="${i?g:""}">${g}</option>`).join("");
+const pool=()=>{const q=$("q").value.toLowerCase(),k=$("cat").value;return C.filter(x=>(!k||x.g==k)&&(x.c+" "+x.d+" "+x.g).toLowerCase().includes(q))};
+function stats(){$("pg").value=known.size;$("score").textContent=`${known.size} / ${C.length} maîtrisées. Série d'exercices : ${ok} bonnes réponses sur ${total}.`}
+function render(){
+stats();const p=pool(),v=$("view");
+if(!p.length){v.innerHTML="<p>Aucune commande trouvée. Essayez un autre mot ou une autre catégorie.</p>";return}
+if(mode=="list"){v.innerHTML=p.map(x=>`<details style="--h:${hue(x)}"><summary><code>${x.c}</code>${x.d}${known.has(x.c)?" ✅":""}</summary><pre>$ ${esc(x.e)}</pre><button data-copy="${x.c}">Copier</button> <button data-know="${x.c}" class="${known.has(x.c)?"on":""}">${known.has(x.c)?"Maîtrisée":"Marquer maîtrisée"}</button></details>`).join("");return}
+const rest=p.filter(x=>!known.has(x.c)),src=rest.length?rest:p,a=src[Math.random()*src.length|0];
+let h=`<div class="box" style="--h:${hue(a)}"><p><b>${a.d}</b></p>`;
+if(mode=="qcm"){const o=[a,...C.filter(x=>x!=a).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);h+=`<div class="bar">${o.map(x=>`<button data-a="${x.c}">${x.c}</button>`).join("")}</div>`}
+else h+=`<input id="ans" placeholder="Tapez la commande puis Entrée" autocapitalize="off" autocomplete="off" spellcheck="false"><div class="bar"><button id="check">Vérifier</button></div>`;
+v.innerHTML=h+`<div id="fb" aria-live="polite"></div></div>`;
+let done=false;
+const answer=r=>{if(done||!r)return;done=true;total++;const good=r==a.c;if(good){ok++;known.add(a.c);save()}stats();
+$("fb").innerHTML=`<p class="${good?"":"ko"}">${good?"Correct !":"Incorrect. La réponse est <code>"+a.c+"</code>."}</p><pre>$ ${esc(a.e)}</pre><button id="next" class="on">Question suivante</button>`;$("next").onclick=render};
+v.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>answer(b.dataset.a));
+if($("ans")){const send=()=>answer($("ans").value.trim());$("check").onclick=send;$("ans").onkeydown=e=>{if(e.key=="Enter")send()}}
+}
+$("view").onclick=e=>{const b=e.target.dataset;
+if(b.copy){const t=C.find(x=>x.c==b.copy).e,btn=e.target;const fail=()=>btn.textContent="Copie impossible : sélectionnez le texte";navigator.clipboard?navigator.clipboard.writeText(t).then(()=>btn.textContent="Copié",fail):fail()}
+if(b.know){const k=b.know;known.has(k)?known.delete(k):known.add(k);save();const y=scrollY,open=[...document.querySelectorAll("details")].map(d=>d.open);render();document.querySelectorAll("details").forEach((d,i)=>d.open=open[i]);scrollTo(0,y)}};
+$("tabs").onclick=e=>{const m=e.target.dataset.m;if(!m)return;mode=m;[...$("tabs").children].forEach(b=>b.classList.toggle("on",b==e.target));render()};
+$("q").oninput=$("cat").onchange=render;
+render();
+if("serviceWorker" in navigator&&location.protocol=="https:")navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
